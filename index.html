@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memorize Polyatomic Ions</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f0f0;
+      padding: 50px;
+    }
+    h1 {
+      color: #333;
+    }
+    #formula {
+      font-size: 2em;
+      margin: 20px 0;
+    }
+    input {
+      padding: 10px;
+      font-size: 1em;
+      width: 200px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Memorize Polyatomic Ions</h1>
+  <p>Type the name of this polyatomic ion:</p>
+  <div id="formula"></div>
+  <input type="text" id="answer" placeholder="Enter name here">
+  <button onclick="checkAnswer()">Check</button>
+  <div id="result"></div>
+  <button onclick="nextIon()">Next Ion</button>
+
+  <script>
+    const ions = [
+      { formula: "NO3⁻", name: "nitrate" },
+      { formula: "SO4²⁻", name: "sulfate" },
+      { formula: "CO3²⁻", name: "carbonate" },
+      { formula: "PO4³⁻", name: "phosphate" },
+      { formula: "OH⁻", name: "hydroxide" },
+      { formula: "NH4⁺", name: "ammonium" },
+      { formula: "ClO3⁻", name: "chlorate" },
+      { formula: "MnO4⁻", name: "permanganate" }
+    ];
+
+    let currentIon;
+
+    function nextIon() {
+      const randomIndex = Math.floor(Math.random() * ions.length);
+      currentIon = ions[randomIndex];
+      document.getElementById('formula').textContent = currentIon.formula;
+      document.getElementById('answer').value = '';
+      document.getElementById('result').textContent = '';
+    }
+
+    function checkAnswer() {
+      const userAnswer = document.getElementById('answer').value.toLowerCase().trim();
+      if (userAnswer === currentIon.name) {
+        document.getElementById('result').textContent = "✅ Correct!";
+        document.getElementById('result').style.color = "green";
+      } else {
+        document.getElementById('result').textContent = `❌ Wrong! Correct answer: ${currentIon.name}`;
+        document.getElementById('result').style.color = "red";
+      }
+    }
+
+    // Initialize the first ion
+    nextIon();
+  </script>
+</body>
+</html>
